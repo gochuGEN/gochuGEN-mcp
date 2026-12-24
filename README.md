@@ -1,61 +1,69 @@
-# gochuGEN
+# gochuGEN MCP Server — AI Ad Generator (Static Ads, AI UGC Video & Competitor Remixes)
 
-Easily create ads, AI UGC, statics and copy for your company. Optimized for agents.
+Official hosted remote **Model Context Protocol (MCP)** server for [gochuGEN](https://www.gochugen.com/) (`com.gochugen/gochugen`). Connect **Claude, ChatGPT, Cursor, Windsurf, or any MCP client** to turn a website URL into a brand profile, research and remix competitor ads, generate static image ads and 15-second AI UGC videos with sound, write channel copy, and schedule posts — all with **41 hosted tools** and zero local install.
 
-Paste your website once. We learn your brand to get you the best quality ads, media and copy.
+- **MCP Endpoint (Streamable HTTP, OAuth 2.1):** `https://app.gochugen.com/mcp`
+- **Official MCP Registry:** `com.gochugen/gochugen`
+- **Website:** https://www.gochugen.com/
+- **MCP Setup & Full Guide:** https://www.gochugen.com/mcp
+- **Agent Docs (`llms.txt`):** https://app.gochugen.com/llms.txt
+- **API Reference:** https://app.gochugen.com/docs
 
-- Website: https://gochugen.com
-- MCP set-up page: https://gochugen.com/mcp
-- API docs: https://app.gochugen.com/docs
+## What It Does
 
-## What it does
+- **Brand onboarding from a URL:** Reads your website and social accounts to build your company profile, ICP, and style guide.
+- **Static ads & campaign series:** Generates on-brand static ads (`static_auto`, `static_manual`) or 2–10 matching A/B ad sets (`create_campaign_series`) using 2,000+ proven ad formats.
+- **AI UGC videos:** Generates 4–15s creator-style UGC video ads with sound (720p, Seedance 2.0) and scripts without filming.
+- **Competitor ad research & remix:** Tracks active competitor ads/posts and remixes winning formats for your brand (`read_ad`, `remix_picture`, `remix_video`).
+- **Copy, hooks & scheduling:** Writes X, LinkedIn, Meta, and search copy, accesses 130+ viral hooks, schedules on a content calendar, and publishes to X.
 
-- **Set up your company.** Reads your website and your social accounts to learn your company, products and voice.
-- **Track competitors.** Finds the ads and posts your competitors run.
-- **Remix an ad.** Turns a competitor ad into your own, with your facts.
-- **Make ads.** Static ads, AI UGC videos and copy in your brand.
-- **Plan posts.** Puts your ads on your content calendar.
+## How to Connect
 
-## The MCP server
+### Fastest (Any MCP Agent)
 
-gochuGEN is a hosted MCP server that lets Claude, ChatGPT, Cursor or any MCP client produce ads from start to finish.
+Paste this line in your agent's chat — it reads `/llms.txt`, configures the server, and opens browser OAuth approval:
 
-```
-https://app.gochugen.com/mcp
-```
-
-It uses Streamable HTTP. There is nothing to install.
-
-## How to connect
-
-### The short way
-
-Send your agent this line:
-
-```
+```text
 set up gochuGEN — https://app.gochugen.com/llms.txt
 ```
 
-Your agent adds the server to itself. A browser opens and you approve it.
-
 ### Claude Code
 
-```
+```bash
 claude mcp add --transport http gochugen https://app.gochugen.com/mcp
 ```
 
-### Cursor and other clients with an MCP file
+Then run `/mcp` inside Claude Code and approve in the browser.
+
+### Claude.ai, Claude Desktop & ChatGPT
+
+Add a custom remote MCP connector using:
+
+```text
+https://app.gochugen.com/mcp
+```
+
+Sign in once via browser OAuth 2.1 — no API key needed.
+
+### Cursor & MCP Config Files (`mcp.json`)
 
 ```json
-{"mcpServers": {"gochugen": {"url": "https://app.gochugen.com/mcp"}}}
+{
+  "mcpServers": {
+    "gochugen": {
+      "url": "https://app.gochugen.com/mcp"
+    }
+  }
+}
 ```
 
-### With a key
+### Scripts, CI, or Clients Without OAuth (API Key)
 
-For a script or a server. Make a key in the app: Settings, Agents.
+Create a revocable personal key in **Settings → Agents** inside [app.gochugen.com](https://app.gochugen.com):
 
-```
-claude mcp add --transport http gochugen https://app.gochugen.com/mcp --header "Authorization: Bearer YOUR_API_KEY"
+```bash
+claude mcp add --transport http gochugen https://app.gochugen.com/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
 ```json
@@ -69,16 +77,26 @@ claude mcp add --transport http gochugen https://app.gochugen.com/mcp --header "
 }
 ```
 
-### Things to ask
+## Example Prompts
 
-- Set up my company from mysite.com and make my first ads.
-- What are my competitors running this week?
-- Remix their best ad for our brand.
-- Schedule the new ads for next week.
+- *"Set up my company from mysite.com and make 3 static ads."*
+- *"What ads are my top competitors running this week?"*
+- *"Remix their best-performing static ad for our brand."*
+- *"Write a 15-second UGC video script and generate the video ad."*
+- *"Schedule the new ads for Monday, Wednesday, and Friday."*
 
-## Credits and plans
+## Pricing & Free Starter Credits
 
-Your agent uses your credits, at the same prices as the app. On your free credits it can set up your company and make image ads. Competitors, the calendar and video need a plan. Plans start at $25 a month.
+Your agent spends the same credits as the web app. New accounts include **10,000 free starter credits (~10 static ads)** to test onboarding and static ad generation; competitor tracking, calendar scheduling, and video require a paid plan.
+
+| Plan | Price | Monthly Credits | Approx. Output | Brands & Competitors |
+| --- | --- | --- | --- | --- |
+| **Free credits** | $0 | 10,000 once | ~10 static ads | 1 company |
+| **Solo** | $25/mo | 88,000 | ~122 static ads (~$0.20 ea) or ~7× 15s videos ($3.24 ea) | 1 company, 3 competitors |
+| **Studio** | $79/mo | 275,000 | ~382 static ads or ~24× 15s videos | 2 companies, 6 competitors |
+| **Pro** | $199/mo | 700,000 | ~972 static ads or ~61× 15s videos | 5 companies, 10 competitors |
+
+Full comparison & pricing breakdown: https://www.gochugen.com/pricing · https://www.gochugen.com/compare
 
 ## Tools
 
