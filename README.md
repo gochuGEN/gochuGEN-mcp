@@ -1,5 +1,7 @@
 # gochuGEN MCP Server — AI Ad Generator (Static Ads, AI UGC Video & Competitor Remixes)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gochugen-gochugen-mcp-53479ef7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gochugen-gochugen-mcp-53479ef7)
+
 Official hosted remote **Model Context Protocol (MCP)** server for [gochuGEN](https://www.gochugen.com/) (`com.gochugen/gochugen`). Connect **Claude, ChatGPT, Cursor, Windsurf, or any MCP client** to turn a website URL into a brand profile, research and remix competitor ads, generate static image ads and 15-second AI UGC videos with sound, write channel copy, and schedule posts — all with **41 hosted tools** and zero local install.
 
 - **MCP Endpoint (Streamable HTTP, OAuth 2.1):** `https://app.gochugen.com/mcp`
